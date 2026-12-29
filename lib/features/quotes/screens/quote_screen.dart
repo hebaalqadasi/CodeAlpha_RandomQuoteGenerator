@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_assets.dart';
-import '../../../core/constants/app_colors.dart';
 import '../widgets/envelope_widget.dart';
 import '../widgets/new_quote_button.dart';
 
@@ -21,7 +20,8 @@ class _QuoteScreenState extends State<QuoteScreen> {
   Future<void> _toggleEnvelope() async {
     if (_isAnimating) return;
 
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final reduceMotion =
+        MediaQuery.disableAnimationsOf(context);
 
     setState(() {
       _isAnimating = true;
@@ -29,7 +29,11 @@ class _QuoteScreenState extends State<QuoteScreen> {
     });
 
     if (!reduceMotion) {
-      await Future.delayed(Duration(milliseconds: _isOpen ? 1800 : 1500));
+      await Future.delayed(
+        Duration(
+          milliseconds: _isOpen ? 1800 : 1500,
+        ),
+      );
     }
 
     if (!mounted) return;
@@ -41,6 +45,8 @@ class _QuoteScreenState extends State<QuoteScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
       body: Stack(
         fit: StackFit.expand,
@@ -56,7 +62,9 @@ class _QuoteScreenState extends State<QuoteScreen> {
           SafeArea(
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 520),
+                constraints: const BoxConstraints(
+                  maxWidth: 520,
+                ),
 
                 child: LayoutBuilder(
                   builder: (context, constraints) {
@@ -118,16 +126,13 @@ class _QuoteScreenState extends State<QuoteScreen> {
 
                                         opacity: _isOpen ? 0 : 1,
 
-                                        child: const Text(
+                                        child: Text(
                                           'You’ve got a letter.',
-                                          textAlign: TextAlign.center,
+                                          textAlign:
+                                              TextAlign.center,
 
-                                          style: TextStyle(
-                                            fontFamily: 'serif',
-                                            fontSize: 24,
-                                            fontStyle: FontStyle.italic,
-                                            color: AppColors.textPrimary,
-                                          ),
+                                          style:
+                                              textTheme.titleLarge,
                                         ),
                                       ),
                                     ),
@@ -154,7 +159,9 @@ class _QuoteScreenState extends State<QuoteScreen> {
                           ),
 
                           child: NewQuoteButton(
-                            onPressed: _isAnimating ? null : _toggleEnvelope,
+                            onPressed: _isAnimating
+                                ? null
+                                : _toggleEnvelope,
                           ),
                         ),
 
