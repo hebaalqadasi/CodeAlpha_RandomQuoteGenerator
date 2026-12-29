@@ -2,6 +2,12 @@
 
 ![Dearly — A quote in every letter](docs/images/Dearly-Cover.png)
 
+<p align="center">
+  <a href="https://github.com/hebaalqadasi/CodeAlpha_RandomQuoteGenerator/releases/download/v1.0.0/Dearly-v1.0.0.apk">
+    <img src="https://img.shields.io/badge/Download_APK-v1.0.0-67378C?style=for-the-badge&logo=android&logoColor=white" alt="Download APK">
+  </a>
+</p>
+
 Dearly is an offline Flutter app that delivers **100 literary quotes** as illustrated letters. A sealed envelope floats into view, its flap opens in 3D, and a letter reveals a quote and its author. Tap **New Quote** to open another letter.
 
 ## App preview
