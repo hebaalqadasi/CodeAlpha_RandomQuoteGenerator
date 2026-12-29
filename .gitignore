@@ -46,3 +46,8 @@ app.*.map.json
 
 # Java heap dumps
 *.hprof
+
+# Android release signing
+android/key.properties
+*.jks
+*.keystore
