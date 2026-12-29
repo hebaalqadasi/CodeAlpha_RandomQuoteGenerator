@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
+import '../widgets/envelope_widget.dart';
 import '../widgets/new_quote_button.dart';
 
 class QuoteScreen extends StatefulWidget {
@@ -15,10 +16,26 @@ class QuoteScreen extends StatefulWidget {
 
 class _QuoteScreenState extends State<QuoteScreen> {
   bool _isOpen = false;
+  bool _isAnimating = false;
 
-  void _toggleEnvelope() {
+  Future<void> _toggleEnvelope() async {
+    if (_isAnimating) return;
+
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+
     setState(() {
+      _isAnimating = true;
       _isOpen = !_isOpen;
+    });
+
+    if (!reduceMotion) {
+      await Future.delayed(Duration(milliseconds: _isOpen ? 1800 : 1500));
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      _isAnimating = false;
     });
   }
 
@@ -29,7 +46,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
         fit: StackFit.expand,
 
         children: [
-          // Paper background
+          // Background
           Image.asset(
             AppAssets.background,
             fit: BoxFit.cover,
@@ -58,11 +75,12 @@ class _QuoteScreenState extends State<QuoteScreen> {
                             AppAssets.logo,
                             width: width * 0.75,
                             fit: BoxFit.contain,
+                            filterQuality: FilterQuality.high,
                             semanticLabel: 'Dearly',
                           ),
                         ),
 
-                        // Envelope area
+                        // Main content
                         Expanded(
                           child: LayoutBuilder(
                             builder: (context, box) {
@@ -71,23 +89,34 @@ class _QuoteScreenState extends State<QuoteScreen> {
                                 box.maxHeight * 0.92,
                               );
 
-                              return SizedBox.expand(
-                                child: Stack(
-                                  alignment: Alignment.center,
+                              return Stack(
+                                alignment: Alignment.center,
+                                fit: StackFit.expand,
 
-                                  children: [
-                                    // Welcome message
-                                    Positioned(
-                                      top: box.maxHeight * 0.055,
-                                      left: 12,
-                                      right: 12,
+                                children: [
+                                  // Welcome message
+                                  Positioned(
+                                    top: box.maxHeight * 0.055,
+                                    left: 12,
+                                    right: 12,
+
+                                    child: AnimatedSlide(
+                                      duration: const Duration(
+                                        milliseconds: 400,
+                                      ),
+
+                                      curve: Curves.easeInOut,
+
+                                      offset: _isOpen
+                                          ? const Offset(0, -0.3)
+                                          : Offset.zero,
 
                                       child: AnimatedOpacity(
-                                        opacity: _isOpen ? 0 : 1,
-
                                         duration: const Duration(
-                                          milliseconds: 300,
+                                          milliseconds: 350,
                                         ),
+
+                                        opacity: _isOpen ? 0 : 1,
 
                                         child: const Text(
                                           'You’ve got a letter.',
@@ -102,56 +131,17 @@ class _QuoteScreenState extends State<QuoteScreen> {
                                         ),
                                       ),
                                     ),
+                                  ),
 
-                                    // Envelope
-                                    GestureDetector(
+                                  // Animated envelope
+                                  Center(
+                                    child: EnvelopeWidget(
+                                      isOpen: _isOpen,
+                                      size: size,
                                       onTap: _toggleEnvelope,
-
-                                      child: SizedBox(
-                                        width: size,
-                                        height: size,
-
-                                        child: Stack(
-                                          alignment: Alignment.bottomCenter,
-
-                                          children: [
-                                            // Closed envelope
-                                            AnimatedOpacity(
-                                              opacity: _isOpen ? 0 : 1,
-
-                                              duration: const Duration(
-                                                milliseconds: 450,
-                                              ),
-
-                                              child: Image.asset(
-                                                AppAssets.envelopeClosed,
-                                                width: size * 0.91,
-                                                fit: BoxFit.contain,
-                                                excludeFromSemantics: true,
-                                              ),
-                                            ),
-
-                                            // Open envelope
-                                            AnimatedOpacity(
-                                              opacity: _isOpen ? 1 : 0,
-
-                                              duration: const Duration(
-                                                milliseconds: 450,
-                                              ),
-
-                                              child: Image.asset(
-                                                AppAssets.envelopeOpen,
-                                                width: size,
-                                                fit: BoxFit.contain,
-                                                excludeFromSemantics: true,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
                                     ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               );
                             },
                           ),
@@ -163,7 +153,9 @@ class _QuoteScreenState extends State<QuoteScreen> {
                             horizontal: width * 0.06,
                           ),
 
-                          child: NewQuoteButton(onPressed: _toggleEnvelope),
+                          child: NewQuoteButton(
+                            onPressed: _isAnimating ? null : _toggleEnvelope,
+                          ),
                         ),
 
                         SizedBox(height: height * 0.045),
