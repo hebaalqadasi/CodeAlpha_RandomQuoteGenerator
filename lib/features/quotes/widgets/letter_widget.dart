@@ -40,9 +40,7 @@ class LetterWidget extends StatelessWidget {
         final width = constraints.maxWidth;
         final height = constraints.maxHeight;
 
-        final fontSize = _quoteFontSize(
-          width,
-        ).clamp(18.0, 36.0).toDouble();
+        final fontSize = _quoteFontSize(width).clamp(18.0, 36.0).toDouble();
 
         return Stack(
           alignment: Alignment.center,
@@ -61,9 +59,7 @@ class LetterWidget extends StatelessWidget {
 
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.primaryDark.withValues(
-                        alpha: 0.20,
-                      ),
+                      color: AppColors.primaryDark.withValues(alpha: 0.20),
                       blurRadius: 18,
                       offset: const Offset(0, 8),
                     ),
@@ -105,8 +101,7 @@ class LetterWidget extends StatelessWidget {
                           quote,
                           textAlign: TextAlign.center,
 
-                          style: textTheme.headlineMedium
-                              ?.copyWith(
+                          style: textTheme.headlineMedium?.copyWith(
                             fontSize: fontSize,
                             height: 1.22,
 
@@ -114,24 +109,19 @@ class LetterWidget extends StatelessWidget {
                           ),
                         ),
 
-                        SizedBox(
-                          height: height * 0.045,
-                        ),
+                        SizedBox(height: height * 0.045),
 
                         // Golden divider
                         const _GoldenDivider(),
 
-                        SizedBox(
-                          height: height * 0.035,
-                        ),
+                        SizedBox(height: height * 0.035),
 
                         // Author name
                         Text(
                           author,
                           textAlign: TextAlign.center,
 
-                          style: textTheme.titleMedium
-                              ?.copyWith(
+                          style: textTheme.titleMedium?.copyWith(
                             fontSize: (width * 0.064)
                                 .clamp(16.0, 22.0)
                                 .toDouble(),
@@ -159,9 +149,7 @@ class _GoldenDivider extends StatelessWidget {
       width: 130,
       height: 18,
 
-      child: CustomPaint(
-        painter: _GoldenDividerPainter(),
-      ),
+      child: CustomPaint(painter: _GoldenDividerPainter()),
     );
   }
 }
@@ -233,9 +221,7 @@ class _GoldenDividerPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(
-    covariant _GoldenDividerPainter oldDelegate,
-  ) {
+  bool shouldRepaint(covariant _GoldenDividerPainter oldDelegate) {
     return false;
   }
 }

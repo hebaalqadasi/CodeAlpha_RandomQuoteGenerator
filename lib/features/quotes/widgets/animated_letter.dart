@@ -23,11 +23,7 @@ class AnimatedLetter extends StatelessWidget {
     double end, {
     Curve curve = Curves.easeInOutCubic,
   }) {
-    return Interval(
-      begin,
-      end,
-      curve: curve,
-    ).transform(value);
+    return Interval(begin, end, curve: curve).transform(value);
   }
 
   @override
@@ -71,18 +67,12 @@ class AnimatedLetter extends StatelessWidget {
           );
 
           // Paper visibility
-          final paperOpacity = _interval(
-            progress,
-            0.0,
-            0.12,
-          );
+          final paperOpacity = _interval(progress, 0.0, 0.12);
 
           // Letter dimensions
-          final paperWidth =
-              size * (0.40 + 0.40 * expansion);
+          final paperWidth = size * (0.40 + 0.40 * expansion);
 
-          final paperHeight =
-              paperWidth * (1436 / 1095);
+          final paperHeight = paperWidth * (1436 / 1095);
 
           // Vertical movement
           final initialBottom = size * 0.98;
@@ -93,22 +83,15 @@ class AnimatedLetter extends StatelessWidget {
 
           final bottomPosition =
               initialBottom +
-              (liftedBottom - initialBottom) *
-                  emergence +
-              (finalBottom - liftedBottom) *
-                  expansion;
+              (liftedBottom - initialBottom) * emergence +
+              (finalBottom - liftedBottom) * expansion;
 
-          final topPosition =
-              bottomPosition - paperHeight;
+          final topPosition = bottomPosition - paperHeight;
 
           // Gentle paper tilt
-          final rotation =
-              -0.075 * emergence * (1 - expansion);
+          final rotation = -0.075 * emergence * (1 - expansion);
 
-          final horizontalOffset =
-              size * 0.025 *
-              emergence *
-              (1 - expansion);
+          final horizontalOffset = size * 0.025 * emergence * (1 - expansion);
 
           return Stack(
             clipBehavior: Clip.none,
@@ -119,9 +102,7 @@ class AnimatedLetter extends StatelessWidget {
               Positioned(
                 top: topPosition,
 
-                left:
-                    (size - paperWidth) / 2 +
-                    horizontalOffset,
+                left: (size - paperWidth) / 2 + horizontalOffset,
 
                 width: paperWidth,
                 height: paperHeight,
@@ -157,8 +138,7 @@ class AnimatedLetter extends StatelessWidget {
                         width: size,
                         height: size,
                         fit: BoxFit.contain,
-                        filterQuality:
-                            FilterQuality.high,
+                        filterQuality: FilterQuality.high,
                         excludeFromSemantics: true,
                       ),
                     ),
@@ -180,41 +160,18 @@ class _EnvelopePocketClipper extends CustomClipper<Path> {
 
     return Path()
       ..moveTo(0, height * 0.35)
-
-      ..lineTo(
-        width * 0.091,
-        height * 0.417,
-      )
-
-      ..lineTo(
-        width * 0.44,
-        height * 0.685,
-      )
-
-      ..lineTo(
-        width * 0.56,
-        height * 0.685,
-      )
-
-      ..lineTo(
-        width * 0.91,
-        height * 0.417,
-      )
-
-      ..lineTo(
-        width,
-        height * 0.35,
-      )
-
+      ..lineTo(width * 0.091, height * 0.417)
+      ..lineTo(width * 0.44, height * 0.685)
+      ..lineTo(width * 0.56, height * 0.685)
+      ..lineTo(width * 0.91, height * 0.417)
+      ..lineTo(width, height * 0.35)
       ..lineTo(width, height)
       ..lineTo(0, height)
       ..close();
   }
 
   @override
-  bool shouldReclip(
-    covariant _EnvelopePocketClipper oldClipper,
-  ) {
+  bool shouldReclip(covariant _EnvelopePocketClipper oldClipper) {
     return false;
   }
 }

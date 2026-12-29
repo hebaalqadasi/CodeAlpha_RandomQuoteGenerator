@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "text": "Know your own happiness.",
+    "author": "Jane Austen",
+    "work": "Sense and Sensibility",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/161"
+  },
+  {
+    "id": 2,
+    "text": "I will be calm; I will be mistress of myself.",
+    "author": "Jane Austen",
+    "work": "Sense and Sensibility",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/161"
+  },
+  {
+    "id": 3,
+    "text": "I dearly love a laugh.",
+    "author": "Jane Austen",
+    "work": "Pride and Prejudice",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1342"
+  },
+  {
+    "id": 4,
+    "text": "Till this moment, I never knew myself.",
+    "author": "Jane Austen",
+    "work": "Pride and Prejudice",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1342"
+  },
+  {
+    "id": 5,
+    "text": "What are men to rocks and mountains?",
+    "author": "Jane Austen",
+    "work": "Pride and Prejudice",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1342"
+  },
+  {
+    "id": 6,
+    "text": "Who in the world am I?",
+    "author": "Lewis Carroll",
+    "work": "Alice’s Adventures in Wonderland",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/11"
+  },
+  {
+    "id": 7,
+    "text": "Curiouser and curiouser!",
+    "author": "Lewis Carroll",
+    "work": "Alice’s Adventures in Wonderland",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/11"
+  },
+  {
+    "id": 8,
+    "text": "We’re all mad here.",
+    "author": "Lewis Carroll",
+    "work": "Alice’s Adventures in Wonderland",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/11"
+  },
+  {
+    "id": 9,
+    "text": "Why is a raven like a writing-desk?",
+    "author": "Lewis Carroll",
+    "work": "Alice’s Adventures in Wonderland",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/11"
+  },
+  {
+    "id": 10,
+    "text": "You see, but you do not observe.",
+    "author": "Arthur Conan Doyle",
+    "work": "The Adventures of Sherlock Holmes",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1661"
+  },
+  {
+    "id": 11,
+    "text": "It is a capital mistake to theorise before one has data.",
+    "author": "Arthur Conan Doyle",
+    "work": "The Adventures of Sherlock Holmes",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/1661"
+  },
+  {
+    "id": 12,
+    "text": "To define is to limit.",
+    "author": "Oscar Wilde",
+    "work": "The Picture of Dorian Gray",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/174"
+  },
+  {
+    "id": 13,
+    "text": "Nowadays people know the price of everything and the value of nothing.",
+    "author": "Oscar Wilde",
+    "work": "The Picture of Dorian Gray",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/174"
+  },
+  {
+    "id": 14,
+    "text": "All children, except one, grow up.",
+    "author": "J. M. Barrie",
+    "work": "Peter Pan",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/16"
+  },
+  {
+    "id": 15,
+    "text": "Second to the right, and straight on till morning.",
+    "author": "J. M. Barrie",
+    "work": "Peter Pan",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/16"
+  },
+  {
+    "id": 16,
+    "text": "There was a song in every heart; and if the heart was young the music issued at the lips.",
+    "author": "Mark Twain",
+    "work": "The Adventures of Tom Sawyer",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/74"
+  },
+  {
+    "id": 17,
+    "text": "Kindred spirits are not so scarce as I used to think.",
+    "author": "L. M. Montgomery",
+    "work": "Anne of Green Gables",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/45"
+  },
+  {
+    "id": 18,
+    "text": "It’s splendid to find out there are so many of them in the world.",
+    "author": "L. M. Montgomery",
+    "work": "Anne of Green Gables",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/45"
+  },
+  {
+    "id": 19,
+    "text": "There is nothing in the world so irresistibly contagious as laughter and good-humour.",
+    "author": "Charles Dickens",
+    "work": "A Christmas Carol",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/46"
+  },
+  {
+    "id": 20,
+    "text": "Mankind was my business.",
+    "author": "Charles Dickens",
+    "work": "A Christmas Carol",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/46"
+  }
+]

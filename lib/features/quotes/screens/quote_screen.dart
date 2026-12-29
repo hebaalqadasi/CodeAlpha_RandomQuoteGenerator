@@ -22,8 +22,7 @@ class _QuoteScreenState extends State<QuoteScreen>
   bool _isAnimating = false;
 
   // Temporary preview data
-  static const String _quote =
-      'Know your own happiness.';
+  static const String _quote = 'Know your own happiness.';
 
   static const String _author = 'Jane Austen';
 
@@ -48,8 +47,7 @@ class _QuoteScreenState extends State<QuoteScreen>
   Future<void> _toggleEnvelope() async {
     if (_isAnimating) return;
 
-    final reduceMotion =
-        MediaQuery.disableAnimationsOf(context);
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
     setState(() {
       _isAnimating = true;
@@ -72,9 +70,7 @@ class _QuoteScreenState extends State<QuoteScreen>
     }
   }
 
-  Future<void> _openEnvelope(
-    bool reduceMotion,
-  ) async {
+  Future<void> _openEnvelope(bool reduceMotion) async {
     setState(() {
       _isOpen = true;
     });
@@ -85,25 +81,19 @@ class _QuoteScreenState extends State<QuoteScreen>
     }
 
     // Wait for envelope opening
-    await Future.delayed(
-      const Duration(milliseconds: 1800),
-    );
+    await Future.delayed(const Duration(milliseconds: 1800));
 
     if (!mounted) return;
 
     // Small pause before revealing the letter
-    await Future.delayed(
-      const Duration(milliseconds: 150),
-    );
+    await Future.delayed(const Duration(milliseconds: 150));
 
     if (!mounted) return;
 
     await _letterController.forward().orCancel;
   }
 
-  Future<void> _closeEnvelope(
-    bool reduceMotion,
-  ) async {
+  Future<void> _closeEnvelope(bool reduceMotion) async {
     if (reduceMotion) {
       _letterController.value = 0;
     } else {
@@ -117,9 +107,7 @@ class _QuoteScreenState extends State<QuoteScreen>
     });
 
     if (!reduceMotion) {
-      await Future.delayed(
-        const Duration(milliseconds: 1500),
-      );
+      await Future.delayed(const Duration(milliseconds: 1500));
     }
   }
 
@@ -142,9 +130,7 @@ class _QuoteScreenState extends State<QuoteScreen>
           SafeArea(
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: 520,
-                ),
+                constraints: const BoxConstraints(maxWidth: 520),
 
                 child: LayoutBuilder(
                   builder: (context, constraints) {
@@ -153,9 +139,7 @@ class _QuoteScreenState extends State<QuoteScreen>
 
                     return Column(
                       children: [
-                        SizedBox(
-                          height: height * 0.025,
-                        ),
+                        SizedBox(height: height * 0.025),
 
                         // Dearly logo
                         SizedBox(
@@ -165,8 +149,7 @@ class _QuoteScreenState extends State<QuoteScreen>
                             AppAssets.logo,
                             width: width * 0.75,
                             fit: BoxFit.contain,
-                            filterQuality:
-                                FilterQuality.high,
+                            filterQuality: FilterQuality.high,
                             semanticLabel: 'Dearly',
                           ),
                         ),
@@ -193,38 +176,29 @@ class _QuoteScreenState extends State<QuoteScreen>
                                     right: 12,
 
                                     child: AnimatedSlide(
-                                      duration:
-                                          const Duration(
+                                      duration: const Duration(
                                         milliseconds: 400,
                                       ),
 
                                       curve: Curves.easeInOut,
 
                                       offset: _isOpen
-                                          ? const Offset(
-                                              0,
-                                              -0.3,
-                                            )
+                                          ? const Offset(0, -0.3)
                                           : Offset.zero,
 
                                       child: AnimatedOpacity(
-                                        duration:
-                                            const Duration(
+                                        duration: const Duration(
                                           milliseconds: 350,
                                         ),
 
-                                        opacity: _isOpen
-                                            ? 0
-                                            : 1,
+                                        opacity: _isOpen ? 0 : 1,
 
                                         child: Text(
                                           'You’ve got a letter.',
 
-                                          textAlign:
-                                              TextAlign.center,
+                                          textAlign: TextAlign.center,
 
-                                          style: textTheme
-                                              .titleLarge,
+                                          style: textTheme.titleLarge,
                                         ),
                                       ),
                                     ),
@@ -242,8 +216,7 @@ class _QuoteScreenState extends State<QuoteScreen>
                                   // Animated letter
                                   Center(
                                     child: AnimatedLetter(
-                                      animation:
-                                          _letterController,
+                                      animation: _letterController,
                                       size: size,
                                       quote: _quote,
                                       author: _author,
@@ -262,15 +235,11 @@ class _QuoteScreenState extends State<QuoteScreen>
                           ),
 
                           child: NewQuoteButton(
-                            onPressed: _isAnimating
-                                ? null
-                                : _toggleEnvelope,
+                            onPressed: _isAnimating ? null : _toggleEnvelope,
                           ),
                         ),
 
-                        SizedBox(
-                          height: height * 0.045,
-                        ),
+                        SizedBox(height: height * 0.045),
                       ],
                     );
                   },

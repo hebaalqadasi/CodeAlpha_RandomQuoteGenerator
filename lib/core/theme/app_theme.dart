@@ -16,15 +16,16 @@ class AppTheme {
 
       fontFamily: AppFonts.lora,
 
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.primary,
-        brightness: Brightness.light,
-      ).copyWith(
-        primary: AppColors.primary,
-        secondary: AppColors.secondary,
-        surface: AppColors.paper,
-        onPrimary: AppColors.white,
-      ),
+      colorScheme:
+          ColorScheme.fromSeed(
+            seedColor: AppColors.primary,
+            brightness: Brightness.light,
+          ).copyWith(
+            primary: AppColors.primary,
+            secondary: AppColors.secondary,
+            surface: AppColors.paper,
+            onPrimary: AppColors.white,
+          ),
 
       textTheme: const TextTheme(
         // Quote text
@@ -32,9 +33,7 @@ class AppTheme {
           fontFamily: AppFonts.cormorant,
           fontSize: 34,
           fontWeight: FontWeight.w600,
-          fontVariations: [
-            FontVariation('wght', 600),
-          ],
+          fontVariations: [FontVariation('wght', 600)],
           color: AppColors.textPrimary,
           height: 1.25,
           letterSpacing: 0.1,
@@ -46,9 +45,7 @@ class AppTheme {
           fontSize: 29,
           fontWeight: FontWeight.w600,
           fontStyle: FontStyle.italic,
-          fontVariations: [
-            FontVariation('wght', 600),
-          ],
+          fontVariations: [FontVariation('wght', 600)],
           color: AppColors.textPrimary,
           height: 1.3,
           letterSpacing: 0.2,
@@ -69,9 +66,7 @@ class AppTheme {
           fontFamily: AppFonts.lora,
           fontSize: 20,
           fontWeight: FontWeight.w500,
-          fontVariations: [
-            FontVariation('wght', 500),
-          ],
+          fontVariations: [FontVariation('wght', 500)],
           color: AppColors.white,
           letterSpacing: 0.2,
           height: 1.3,

@@ -18,8 +18,7 @@ class EnvelopeWidget extends StatefulWidget {
   });
 
   @override
-  State<EnvelopeWidget> createState() =>
-      _EnvelopeWidgetState();
+  State<EnvelopeWidget> createState() => _EnvelopeWidgetState();
 }
 
 class _EnvelopeWidgetState extends State<EnvelopeWidget>
@@ -39,14 +38,8 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
       duration: const Duration(milliseconds: 2600),
     );
 
-    _floatingAnimation = Tween<double>(
-      begin: -4,
-      end: 4,
-    ).animate(
-      CurvedAnimation(
-        parent: _floatingController,
-        curve: Curves.easeInOutSine,
-      ),
+    _floatingAnimation = Tween<double>(begin: -4, end: 4).animate(
+      CurvedAnimation(parent: _floatingController, curve: Curves.easeInOutSine),
     );
 
     // Opening and closing animation
@@ -57,9 +50,7 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
       value: widget.isOpen ? 1 : 0,
     );
 
-    _openingController.addStatusListener(
-      _handleAnimationStatus,
-    );
+    _openingController.addStatusListener(_handleAnimationStatus);
 
     if (!widget.isOpen) {
       _floatingController.repeat(reverse: true);
@@ -73,9 +64,7 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
   }
 
   @override
-  void didUpdateWidget(
-    covariant EnvelopeWidget oldWidget,
-  ) {
+  void didUpdateWidget(covariant EnvelopeWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     if (oldWidget.isOpen != widget.isOpen) {
@@ -90,9 +79,7 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
 
   @override
   void dispose() {
-    _openingController.removeStatusListener(
-      _handleAnimationStatus,
-    );
+    _openingController.removeStatusListener(_handleAnimationStatus);
 
     _floatingController.dispose();
     _openingController.dispose();
@@ -106,25 +93,18 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
     double end, {
     Curve curve = Curves.easeInOutCubic,
   }) {
-    return Interval(
-      begin,
-      end,
-      curve: curve,
-    ).transform(value);
+    return Interval(begin, end, curve: curve).transform(value);
   }
 
   @override
   Widget build(BuildContext context) {
     final size = widget.size;
 
-    final reduceMotion =
-        MediaQuery.disableAnimationsOf(context);
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
     return Semantics(
       button: true,
-      label: widget.isOpen
-          ? 'Close envelope'
-          : 'Open envelope',
+      label: widget.isOpen ? 'Close envelope' : 'Open envelope',
 
       child: GestureDetector(
         onTap: () {
@@ -149,33 +129,18 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
                   : _openingController.value;
 
               // Gradually stop floating
-              final settle = _interval(
-                progress,
-                0.0,
-                0.18,
-              );
+              final settle = _interval(progress, 0.0, 0.18);
 
               final floatingOffset = reduceMotion
                   ? 0.0
-                  : _floatingAnimation.value *
-                      (1 - settle);
+                  : _floatingAnimation.value * (1 - settle);
 
               // Gentle press effect
-              final press = _interval(
-                progress,
-                0.0,
-                0.12,
-              );
+              final press = _interval(progress, 0.0, 0.12);
 
-              final release = _interval(
-                progress,
-                0.12,
-                0.32,
-              );
+              final release = _interval(progress, 0.12, 0.32);
 
-              final scale =
-                  1.0 - (press * 0.025) +
-                      (release * 0.025);
+              final scale = 1.0 - (press * 0.025) + (release * 0.025);
 
               // Move envelope to opening position
               final movement = _interval(
@@ -185,8 +150,7 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
                 curve: Curves.easeInOutSine,
               );
 
-              final bottomOffset =
-                  size * 0.14 * (1 - movement);
+              final bottomOffset = size * 0.14 * (1 - movement);
 
               // 3D flap rotation
               final flapProgress = _interval(
@@ -205,8 +169,7 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
               );
 
               // Shadow animation
-              final shadowOpacity =
-                  0.16 - (movement * 0.04);
+              final shadowOpacity = 0.16 - (movement * 0.04);
 
               return Stack(
                 alignment: Alignment.bottomCenter,
@@ -215,8 +178,7 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
                 children: [
                   // Soft envelope shadow
                   Positioned(
-                    bottom:
-                        bottomOffset + size * 0.018,
+                    bottom: bottomOffset + size * 0.018,
 
                     child: Opacity(
                       opacity: shadowOpacity,
@@ -226,8 +188,7 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
                         height: size * 0.025,
 
                         decoration: BoxDecoration(
-                          borderRadius:
-                              BorderRadius.circular(100),
+                          borderRadius: BorderRadius.circular(100),
 
                           boxShadow: const [
                             BoxShadow(
@@ -246,10 +207,7 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
                     bottom: bottomOffset,
 
                     child: Transform.translate(
-                      offset: Offset(
-                        0,
-                        floatingOffset,
-                      ),
+                      offset: Offset(0, floatingOffset),
 
                       child: Transform.scale(
                         scale: scale,
@@ -267,17 +225,14 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
                               // Closed envelope
                               if (pocketProgress < 1)
                                 Opacity(
-                                  opacity:
-                                      1 - pocketProgress,
+                                  opacity: 1 - pocketProgress,
 
                                   child: Image.asset(
                                     AppAssets.envelopeClosed,
                                     width: size * 0.90,
                                     fit: BoxFit.contain,
-                                    filterQuality:
-                                        FilterQuality.high,
-                                    excludeFromSemantics:
-                                        true,
+                                    filterQuality: FilterQuality.high,
+                                    excludeFromSemantics: true,
                                   ),
                                 ),
 
@@ -287,18 +242,15 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
                                   opacity: pocketProgress,
 
                                   child: ClipRect(
-                                    clipper:
-                                        _EnvelopeBodyClipper(),
+                                    clipper: _EnvelopeBodyClipper(),
 
                                     child: Image.asset(
                                       AppAssets.envelopeOpen,
                                       width: size,
                                       height: size,
                                       fit: BoxFit.contain,
-                                      filterQuality:
-                                          FilterQuality.high,
-                                      excludeFromSemantics:
-                                          true,
+                                      filterQuality: FilterQuality.high,
+                                      excludeFromSemantics: true,
                                     ),
                                   ),
                                 ),
@@ -306,38 +258,24 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
                               // 3D rotating flap
                               if (flapProgress > 0)
                                 Transform(
-                                  alignment:
-                                      const Alignment(
-                                    0,
-                                    -0.166,
-                                  ),
+                                  alignment: const Alignment(0, -0.166),
 
-                                  transform:
-                                      Matrix4.identity()
-                                        ..setEntry(
-                                          3,
-                                          2,
-                                          0.001,
-                                        )
-                                        ..rotateX(
-                                          (math.pi / 2) *
-                                              (1 -
-                                                  flapProgress),
-                                        ),
+                                  transform: Matrix4.identity()
+                                    ..setEntry(3, 2, 0.001)
+                                    ..rotateX(
+                                      (math.pi / 2) * (1 - flapProgress),
+                                    ),
 
                                   child: ClipRect(
-                                    clipper:
-                                        _EnvelopeFlapClipper(),
+                                    clipper: _EnvelopeFlapClipper(),
 
                                     child: Image.asset(
                                       AppAssets.envelopeOpen,
                                       width: size,
                                       height: size,
                                       fit: BoxFit.contain,
-                                      filterQuality:
-                                          FilterQuality.high,
-                                      excludeFromSemantics:
-                                          true,
+                                      filterQuality: FilterQuality.high,
+                                      excludeFromSemantics: true,
                                     ),
                                   ),
                                 ),
@@ -361,18 +299,11 @@ class _EnvelopeWidgetState extends State<EnvelopeWidget>
 class _EnvelopeBodyClipper extends CustomClipper<Rect> {
   @override
   Rect getClip(Size size) {
-    return Rect.fromLTRB(
-      0,
-      size.height * 0.417,
-      size.width,
-      size.height,
-    );
+    return Rect.fromLTRB(0, size.height * 0.417, size.width, size.height);
   }
 
   @override
-  bool shouldReclip(
-    covariant _EnvelopeBodyClipper oldClipper,
-  ) {
+  bool shouldReclip(covariant _EnvelopeBodyClipper oldClipper) {
     return false;
   }
 }
@@ -381,18 +312,11 @@ class _EnvelopeBodyClipper extends CustomClipper<Rect> {
 class _EnvelopeFlapClipper extends CustomClipper<Rect> {
   @override
   Rect getClip(Size size) {
-    return Rect.fromLTRB(
-      0,
-      0,
-      size.width,
-      size.height * 0.418,
-    );
+    return Rect.fromLTRB(0, 0, size.width, size.height * 0.418);
   }
 
   @override
-  bool shouldReclip(
-    covariant _EnvelopeFlapClipper oldClipper,
-  ) {
+  bool shouldReclip(covariant _EnvelopeFlapClipper oldClipper) {
     return false;
   }
 }
