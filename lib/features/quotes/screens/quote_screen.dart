@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_assets.dart';
+import '../widgets/animated_letter.dart';
 import '../widgets/envelope_widget.dart';
 import '../widgets/new_quote_button.dart';
 
@@ -13,9 +14,36 @@ class QuoteScreen extends StatefulWidget {
   State<QuoteScreen> createState() => _QuoteScreenState();
 }
 
-class _QuoteScreenState extends State<QuoteScreen> {
+class _QuoteScreenState extends State<QuoteScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _letterController;
+
   bool _isOpen = false;
   bool _isAnimating = false;
+
+  // Temporary preview data
+  static const String _quote =
+      'Know your own happiness.';
+
+  static const String _author = 'Jane Austen';
+
+  @override
+  void initState() {
+    super.initState();
+
+    _letterController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1800),
+      reverseDuration: const Duration(milliseconds: 1100),
+    );
+  }
+
+  @override
+  void dispose() {
+    _letterController.dispose();
+
+    super.dispose();
+  }
 
   Future<void> _toggleEnvelope() async {
     if (_isAnimating) return;
@@ -25,22 +53,74 @@ class _QuoteScreenState extends State<QuoteScreen> {
 
     setState(() {
       _isAnimating = true;
-      _isOpen = !_isOpen;
     });
 
-    if (!reduceMotion) {
-      await Future.delayed(
-        Duration(
-          milliseconds: _isOpen ? 1800 : 1500,
-        ),
-      );
+    try {
+      if (!_isOpen) {
+        await _openEnvelope(reduceMotion);
+      } else {
+        await _closeEnvelope(reduceMotion);
+      }
+    } on TickerCanceled {
+      return;
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isAnimating = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _openEnvelope(
+    bool reduceMotion,
+  ) async {
+    setState(() {
+      _isOpen = true;
+    });
+
+    if (reduceMotion) {
+      _letterController.value = 1;
+      return;
+    }
+
+    // Wait for envelope opening
+    await Future.delayed(
+      const Duration(milliseconds: 1800),
+    );
+
+    if (!mounted) return;
+
+    // Small pause before revealing the letter
+    await Future.delayed(
+      const Duration(milliseconds: 150),
+    );
+
+    if (!mounted) return;
+
+    await _letterController.forward().orCancel;
+  }
+
+  Future<void> _closeEnvelope(
+    bool reduceMotion,
+  ) async {
+    if (reduceMotion) {
+      _letterController.value = 0;
+    } else {
+      await _letterController.reverse().orCancel;
     }
 
     if (!mounted) return;
 
     setState(() {
-      _isAnimating = false;
+      _isOpen = false;
     });
+
+    if (!reduceMotion) {
+      await Future.delayed(
+        const Duration(milliseconds: 1500),
+      );
+    }
   }
 
   @override
@@ -52,7 +132,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
         fit: StackFit.expand,
 
         children: [
-          // Background
+          // Paper background
           Image.asset(
             AppAssets.background,
             fit: BoxFit.cover,
@@ -73,7 +153,9 @@ class _QuoteScreenState extends State<QuoteScreen> {
 
                     return Column(
                       children: [
-                        SizedBox(height: height * 0.025),
+                        SizedBox(
+                          height: height * 0.025,
+                        ),
 
                         // Dearly logo
                         SizedBox(
@@ -83,7 +165,8 @@ class _QuoteScreenState extends State<QuoteScreen> {
                             AppAssets.logo,
                             width: width * 0.75,
                             fit: BoxFit.contain,
-                            filterQuality: FilterQuality.high,
+                            filterQuality:
+                                FilterQuality.high,
                             semanticLabel: 'Dearly',
                           ),
                         ),
@@ -94,11 +177,12 @@ class _QuoteScreenState extends State<QuoteScreen> {
                             builder: (context, box) {
                               final size = math.min(
                                 box.maxWidth,
-                                box.maxHeight * 0.92,
+                                box.maxHeight * 0.89,
                               );
 
                               return Stack(
                                 alignment: Alignment.center,
+                                clipBehavior: Clip.none,
                                 fit: StackFit.expand,
 
                                 children: [
@@ -109,41 +193,60 @@ class _QuoteScreenState extends State<QuoteScreen> {
                                     right: 12,
 
                                     child: AnimatedSlide(
-                                      duration: const Duration(
+                                      duration:
+                                          const Duration(
                                         milliseconds: 400,
                                       ),
 
                                       curve: Curves.easeInOut,
 
                                       offset: _isOpen
-                                          ? const Offset(0, -0.3)
+                                          ? const Offset(
+                                              0,
+                                              -0.3,
+                                            )
                                           : Offset.zero,
 
                                       child: AnimatedOpacity(
-                                        duration: const Duration(
+                                        duration:
+                                            const Duration(
                                           milliseconds: 350,
                                         ),
 
-                                        opacity: _isOpen ? 0 : 1,
+                                        opacity: _isOpen
+                                            ? 0
+                                            : 1,
 
                                         child: Text(
                                           'You’ve got a letter.',
+
                                           textAlign:
                                               TextAlign.center,
 
-                                          style:
-                                              textTheme.titleLarge,
+                                          style: textTheme
+                                              .titleLarge,
                                         ),
                                       ),
                                     ),
                                   ),
 
-                                  // Animated envelope
+                                  // Envelope
                                   Center(
                                     child: EnvelopeWidget(
                                       isOpen: _isOpen,
                                       size: size,
                                       onTap: _toggleEnvelope,
+                                    ),
+                                  ),
+
+                                  // Animated letter
+                                  Center(
+                                    child: AnimatedLetter(
+                                      animation:
+                                          _letterController,
+                                      size: size,
+                                      quote: _quote,
+                                      author: _author,
                                     ),
                                   ),
                                 ],
@@ -152,7 +255,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
                           ),
                         ),
 
-                        // New quote button
+                        // Main button
                         Padding(
                           padding: EdgeInsets.symmetric(
                             horizontal: width * 0.06,
@@ -165,7 +268,9 @@ class _QuoteScreenState extends State<QuoteScreen> {
                           ),
                         ),
 
-                        SizedBox(height: height * 0.045),
+                        SizedBox(
+                          height: height * 0.045,
+                        ),
                       ],
                     );
                   },
